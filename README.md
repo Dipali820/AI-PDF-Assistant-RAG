@@ -1,254 +1,224 @@
-# 👽 RAG PDFBot - V3 (FastAPI + Streamlit)
+# 🤖 AI PDF Assistant - RAG Based Document Chatbot
 
-This is the **production-ready refactor** of [rag-bot-chroma](https://github.com/Zlash65/rag-bot-chroma), introducing a real separation between frontend (UI) and backend (logic) using **Streamlit** and **FastAPI** respectively. This modular architecture helps in scaling, extending, and deploying the bot in real-world environments.
+An AI-powered Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF documents and ask questions based on the uploaded content.
 
----
-
-<details>
-  <summary> 🔗 Helpful Links </summary>
-
-- 🧑‍💻 [Version 1 - Basic RAG PDFBot (FAISS)](https://github.com/Zlash65/rag-bot-basic)
-- ✍️ [V1 Blog Walkthrough](https://dev.to/zlash65/building-a-rag-powered-pdf-chatbot-with-langchain-streamlit-and-faiss-9i9)
-
-- 🧑‍💻 [Version 2 - Modular Streamlit + Chroma](https://github.com/Zlash65/rag-bot-chroma)
-- ✍️ [V2 Blog Walkthrough](https://dev.to/zlash65/refactoring-rag-pdfbot-modular-design-with-langchain-streamlit-and-chromadb-41fn)
-
-- 🧑‍💻 [Version 3 - Streamlit + FastAPI](https://github.com/Zlash65/rag-bot-fastapi)
-- ✍️ [V3 Blog Walkthrough](https://dev.to/zlash65/rag-pdfbot-v3-from-prototype-to-production-ready-ish-58h7)
-
-</details>
+This project combines FastAPI, Streamlit, LangChain, Vector Databases, and Large Language Models (LLMs) to create an intelligent document assistant.
 
 ---
 
-## 🔄 What Changed from `rag-bot-chroma`
+# 🚀 Features
 
-| Feature | Version 2 | Version 3 |
-|--------|-------------|--------------|
-| Codebase | One Streamlit app | Split into `client/` + `server/` |
-| PDF Upload | In Streamlit | Async FastAPI API |
-| Chat | In Streamlit | Calls `/chat` API |
-| Vectorstore | In UI | Controlled by backend |
-| Model Options | Static | Dynamically fetched |
-| Inspector | In sidebar | Main panel toggle |
-| Splitting | `RecursiveTextSplitter` | `TokenTextSplitter` |
-| UX | Crude | Responsive, clear, downloadable |
-| Extendability | Hard | Easy to plug new LLMs, tools |
-
----
-
-## 🧪 How It Looks
-
-### Demo
-![demo-gif](/assets/rag-bot-fastapi.gif)
+* 📄 Upload PDF documents
+* 💬 Ask questions from uploaded PDFs
+* 🧠 Context-aware AI responses
+* 🔍 Semantic search using vector embeddings
+* ⚡ FastAPI backend
+* 🎨 Streamlit frontend
+* 🗂️ Document chunking and vector storage
+* 🤝 LLM integration
+* 📚 Retrieval-Augmented Generation (RAG)
+* 🔐 Modular and scalable architecture
 
 ---
 
-## 🏗️ Architecture
+# 🛠️ Tech Stack
 
-![architecture](/assets/rag-bot-fastapi-architecture.png)
+## Frontend
 
----
+* Streamlit
 
-## 🚀 Features
+## Backend
 
-- 📁 Upload multiple PDFs and chat with them
-- 🔌 Choose from Groq or Gemini as LLM providers
-- 🔎 Query inspector for vectorstore transparency
-- 🧠 RAG with LangChain + ChromaDB
-- 📦 Streamlit frontend, FastAPI backend
-- 🧪 Token-based chunking for LLM precision
-- 💬 Downloadable chat history
-- 🧰 Tools for reset, undo, clear
-- 🌐 Fully API-driven interaction
+* FastAPI
+* Python
 
----
+## AI / LLM Frameworks
 
-<details>
-  <summary>🛠️ Tech Stack</summary>
+* LangChain
+* Sentence Transformers
 
-- **Frontend**: Streamlit
-- **Backend**: FastAPI
-- **LLMs**: Groq & Gemini via LangChain
-- **Vector DB**: ChromaDB
-- **Embeddings**: HuggingFace & Google GenAI
-- **Chunking**: TokenTextSplitter (was RecursiveCharacterTextSplitter)
-- **Parsing**: PyPDF
-- **Orchestration**: LangChain Retrieval Chain
+## Vector Database
 
-</details>
+* ChromaDB
+
+## Document Processing
+
+* PyPDFLoader
+
+## Other Tools
+
+* Uvicorn
+* Requests
+* Virtual Environment (venv)
 
 ---
 
-## 📦 Installation
+# 🧠 Project Workflow
 
-```bash
-git clone https://github.com/Zlash65/rag-bot-fastapi.git
-cd rag-bot-fastapi
-```
+1. User uploads PDF document
+2. PDF content gets extracted
+3. Text is divided into chunks
+4. Embeddings are generated
+5. Embeddings stored in vector database
+6. User asks question
+7. Relevant chunks retrieved using semantic search
+8. LLM generates contextual response
+9. Answer displayed in chatbot UI
 
-Setup Virtual Environment:
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+---
 
-Install frontend:
+# 🏗️ Project Architecture
 
-```bash
-cd client
-pip3 install -r requirements.txt
-```
-
-Install backend:
-
-```bash
-cd ../server
-pip3 install -r requirements.txt
+```text
+User → Streamlit UI → FastAPI Backend → LangChain Pipeline
+                                   ↓
+                            Vector Database
+                                   ↓
+                              LLM Response
 ```
 
 ---
 
-## 🔐 API Keys Required
+# 📂 Project Structure
 
-- **Groq API key** from [console.groq.com](https://console.groq.com/)
-- **Google Gemini API key** from [ai.google.dev](https://ai.google.dev/)
-
-Create a `.env` file:
-
-```env
-GROQ_API_KEY=your-groq-key
-GOOGLE_API_KEY=your-google-key
-```
-
----
-
-## ▶️ Run the Bot
-
-Start FastAPI backend:
-
-```bash
-# Terminal 1
-cd server
-uvicorn main:app --reload
-```
-
-Start Streamlit frontend:
-
-```bash
-# Terminal 2
-cd client
-streamlit run app.py
-```
-
----
-
-<details>
-  <summary>📁 Project Structure</summary>
-
-```bash
-rag-bot-v3/
-├── client/                         # Streamlit Frontend
-│   ├── app.py                      # Main Streamlit entrypoint
-│   ├── components/                 # UI modules
-│   │   ├── chat.py
-│   │   ├── inspector.py
-│   │   └── sidebar.py
-│   ├── state/
-│   │   └── session.py              # Session state manager
-│   ├── utils/
-│   │   ├── api.py                  # Talks to backend
-│   │   ├── config.py               # API_URL and config values
-│   │   └── helpers.py              # API wrappers for frontend
-│   ├── requirements.txt
-│   └── README.md
-
-├── server/                         # FastAPI Backend
+```text
+rag-bot-fastapi/
+│
+├── client/
+│   ├── app.py
+│   ├── components/
+│   ├── pages/
+│   └── utils/
+│
+├── server/
 │   ├── api/
-│   │   ├── routes.py               # API endpoints
-│   │   └── schemas.py              # Pydantic schemas for I/O
 │   ├── core/
-│   │   ├── document_processor.py   # Handles PDF validation and chunking
-│   │   ├── llm_chain_factory.py    # Builds LLM chains and prompts
-│   │   └── vector_database.py      # Embeddings + ChromaDB ops
-│   ├── config/
-│   │   └── settings.py             # App config, model provider setup
-│   ├── utils/
-│   │   └── logger.py               # Logging setup
-│   ├── main.py                     # FastAPI app entrypoint
-│   ├── requirements.txt
-│   └── README.md
-
-├── README.md                       # Root README (overview + instructions)
+│   ├── main.py
+│   └── requirements.txt
+│
+├── venv/
 ├── .gitignore
+└── README.md
 ```
 
-</details>
+---
+
+# ⚙️ Installation & Setup
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/Dipali820/AI-PDF-Assistant-RAG.git
+```
+
+```bash
+cd AI-PDF-Assistant-RAG
+```
 
 ---
 
-<details>
-  <summary> 👓 Different Views </summary>
+# 🐍 Create Virtual Environment
 
-| View | Description |
-|------|-------------|
-| 💬 Chat | Renders chat bubbles, input box, and chat history download |
-| 🔬 Inspector | Renders inspector to test vectorstore responses |
+```bash
+python -m venv venv
+```
 
-![views](/assets/rag-bot-fastapi-clean-ui-ux.gif)
+## Activate venv (Windows)
 
-</details>
-
----
-
-<details>
-  <summary>🧼 Tools Panel</summary>
-
-| Button | Function |
-|----------|--------|
-| 🔄 Reset | Clears session state and reruns app |
-| 🧹 Clear Chat | Clears chat + PDF submission |
-| ↩️ Undo | Removes last question/response |
-
-</details>
+```bash
+venv\Scripts\activate
+```
 
 ---
 
-<details>
-  <summary>📦 Download Chat History</summary>
+# 📦 Install Backend Dependencies
 
-Chat history is saved in the session state and can be exported as a CSV with the following columns:
-
-| Question | Answer | Model Provider | Model Name | PDF File | Timestamp |
-|----------|--------|----------------|------------|---------------------|-----------|
-| What is this PDF about? | This PDF explains... | Groq | llama3-70b-8192 | file1.pdf, file2.pdf | 2025-07-03 21:00:00 |
-
-</details>
+```bash
+cd server
+pip install -r requirements.txt
+```
 
 ---
 
-<details>
-  <summary>🙏 Acknowledgements</summary>
+# 📦 Install Frontend Dependencies
 
-- [LangChain](https://www.langchain.com/)
-- [Streamlit](https://streamlit.io/)
-- [Groq](https://console.groq.com/)
-- [Google Gemini](https://ai.google.dev/)
-- [Chroma](https://docs.trychroma.com/)
-
-</details>
+```bash
+cd ../client
+pip install -r requirements.txt
+```
 
 ---
 
-## 🧠 New to this Project?
+# ▶️ Run Backend Server
 
-Start from the basics:
-👉 [Version 1 - rag-bot-basic](https://github.com/Zlash65/rag-bot-basic)
+```bash
+cd server
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
 
-Understand modular design:
-👉 [Version 2 - rag-bot-chroma](https://github.com/Zlash65/rag-bot-chroma)
+Backend URL:
 
-Then return here for real-world patterns.
+```text
+http://127.0.0.1:8000
+```
 
 ---
 
-Happy building! 🛠️
+# ▶️ Run Frontend
+
+```bash
+cd client
+python -m streamlit run app.py --server.port 8501
+```
+
+Frontend URL:
+
+```text
+http://localhost:8501
+```
+
+---
+
+
+# 🔥 Future Enhancements
+
+* 🌙 Dark mode support
+* 🗣️ Voice assistant integration
+* 📑 Multi-PDF support
+* ☁️ Cloud deployment
+* 🔒 User authentication
+* 🧾 Chat history storage
+* 📊 Admin dashboard
+* 🤖 Gemini / OpenAI API integration
+* 🐳 Docker support
+
+---
+
+# 💡 Learning Outcomes
+
+Through this project, I learned:
+
+* FastAPI backend development
+* Streamlit frontend development
+* RAG architecture
+* LangChain integration
+* Vector embeddings and semantic search
+* PDF processing pipeline
+* Git & GitHub workflow
+* Virtual environments
+* API integration
+* AI application development
+
+---
+
+# 👩‍💻 Author
+
+## Dipali Tompe
+
+* Python Developer
+* AI/ML Enthusiast
+* GenAI & RAG Learner
+
+GitHub: [https://github.com/Dipali820](https://github.com/Dipali820)
+
+
